@@ -1,0 +1,55 @@
+.pad {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 6px;
+	width: 100%;
+	max-width: 424px;
+	margin-inline: auto;
+	container-type: inline-size;
+}
+
+.key {
+	aspect-ratio: 1;
+	display: grid;
+	place-items: center;
+	border-radius: 3.5cqw;
+	background-color: var(--key);
+	font-size: 24px;
+	transition: transform 80ms ease-out, filter 80ms ease-out;
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition: transform 80ms ease-out, filter 80ms ease-out;
+
+		&:active,
+		&[data-pressed] {
+			transform: scale(0.9);
+		}
+	}
+}
+
+.key.fn {
+	color: var(--muted);
+	font-size: 20px;
+}
+
+.key.unit {
+	font-size: 21px;
+	color: var(--unit-ink);
+}
+
+.key.op {
+	font-size: 28px;
+	color: var(--op-ink);
+	background-color: var(--op);
+}
+
+.key.eq {
+	font-size: 28px;
+	color: var(--accent-ink);
+	background-color: var(--accent);
+}
+
+.key:active,
+.key[data-pressed] {
+	filter: brightness(0.9);
+}

@@ -1,0 +1,63 @@
+.tabs {
+	grid-column: 1 / 5;
+	grid-row: 6;
+	position: relative;
+	display: flex;
+	padding: 4px;
+	background: var(--key);
+	border-radius: 4cqw;
+}
+
+.tab-ind {
+	position: absolute;
+	top: 4px;
+	bottom: 4px;
+	left: 0;
+	width: var(--w, 0);
+	transform: translateX(var(--x, 0));
+	border-radius: 3.2cqw;
+	background-color: var(--surface);
+	box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+	transition:
+		transform 0.22s cubic-bezier(0.3, 0.7, 0.3, 1),
+		width 0.22s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.tabs button {
+	flex: 1 1 auto;
+	position: relative;
+	padding: 0 6px;
+	font-size: 14px;
+	color: var(--muted);
+	white-space: nowrap;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	transition:
+		color .22s cubic-bezier(.3, .7, .3, 1),
+		font-weight .22s cubic-bezier(.3, .7, .3, 1);
+}
+
+.tabs button::after {
+	content: attr(data-label);
+	font-weight: 600;
+	height: 0;
+	overflow: hidden;
+	visibility: hidden;
+}
+
+.tabs button[aria-selected="true"] {
+	color: var(--ink);
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tabs button {
+		transition: none;
+	}
+
+	.tab-ind {
+		transition: none;
+	}
+}
