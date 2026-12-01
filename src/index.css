@@ -24,6 +24,8 @@
 	--c-time-ink: light-dark(#7a520c, #f1cc85);
 	--c-dur: light-dark(#ebe3f7, #2f2346);
 	--c-dur-ink: light-dark(#57348f, #cfb6f7);
+
+	background-color: var(--bg);
 }
 
 *,
@@ -34,7 +36,7 @@
 
 body {
 	margin: 0;
-	background-color: var(--bg);
+	color: var(--ink);
 }
 
 #root {

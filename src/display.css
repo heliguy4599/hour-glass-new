@@ -1,0 +1,27 @@
+.display {
+	flex: 1;
+	min-height: 96px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 4px;
+	padding: 14px 16px;
+	background-color: var(--surface);
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+.expr {
+	font-size: 26px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.5;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.result {
+	text-align: right;
+	font-size: clamp(26px, 8vw, 36px);
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+}
