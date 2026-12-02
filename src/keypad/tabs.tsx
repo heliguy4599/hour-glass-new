@@ -1,11 +1,15 @@
 import { For, createEffect, onCleanup } from "solid-js"
+import Numbers from "@lucide/solid/icons/numbers"
+import CalendarDays from "@lucide/solid/icons/calendar-days"
+import Watch from "@lucide/solid/icons/watch"
+import Hourglass from "@lucide/solid/icons/hourglass"
 import "./tabs.css"
 
 const TABS = [
-	{ id: "num", label: "123" },
-	{ id: "date", label: "Date" },
-	{ id: "time", label: "Time" },
-	{ id: "dur", label: "Span" },
+	{ id: "num", label: "Digits", icon: Numbers },
+	{ id: "date", label: "Date", icon: CalendarDays },
+	{ id: "time", label: "Time", icon: Watch },
+	{ id: "dur", label: "Duration", icon: Hourglass },
 ] as const
 
 export type PanelKind = (typeof TABS)[number]["id"]
@@ -53,7 +57,10 @@ export const Tabs = (props: TabsProps) => {
 				aria-selected={props.value === t.id ? "true" : "false"}
 				data-label={t.label}
 				onClick={() => props.onChange(t.id)}
-			>{t.label}</button>
+			>
+				<t.icon size={20} aria-hidden="true" />
+				<span class="tab-label" data-label={t.label}>{t.label}</span>
+			</button>
 		}</For>
 	</div>
 }

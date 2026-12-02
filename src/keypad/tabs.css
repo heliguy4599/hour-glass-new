@@ -26,6 +26,7 @@
 	flex: 1 1 auto;
 	position: relative;
 	padding: 0 6px;
+	gap: 4px;
 	font-size: 14px;
 	color: var(--muted);
 	white-space: nowrap;
@@ -42,6 +43,7 @@
 	content: attr(data-label);
 	font-weight: 600;
 	height: 0;
+	margin-top: -0.4rem;
 	overflow: hidden;
 	visibility: hidden;
 }
@@ -49,6 +51,22 @@
 .tabs button[aria-selected="true"] {
 	color: var(--ink);
 	font-weight: 600;
+}
+
+.tab-label {
+	display: grid;
+
+	&::after {
+		content: attr(data-label);
+		font-weight: 600;
+		height: 0;
+		overflow: hidden;
+		visibility: hidden;
+	}
+}
+
+.keypad:not([data-shape="tall"]) .tab-label {
+	display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
