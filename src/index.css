@@ -42,14 +42,11 @@ body {
 
 html,
 body {
-	height: 100%;
-	overflow: hidden;
+	overscroll-behavior: none;
 }
 
 #root {
-	overflow-y: auto;
-	overscroll-behavior: none;
-	height: 100dvh;
+	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
 }
