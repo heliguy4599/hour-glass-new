@@ -10,7 +10,12 @@ const TABS = [
 
 export type PanelKind = (typeof TABS)[number]["id"]
 
-export const Tabs = (props: { value: PanelKind, onChange: (p: PanelKind) => void }) => {
+export type TabsProps = {
+	value: PanelKind,
+	onChange: (p: PanelKind) => void,
+}
+
+export const Tabs = (props: TabsProps) => {
 	let bar: HTMLDivElement
 	let selected: PanelKind | undefined
 	const buttons = new Map<PanelKind, HTMLButtonElement>()
@@ -19,7 +24,9 @@ export const Tabs = (props: { value: PanelKind, onChange: (p: PanelKind) => void
 		const el = selected && buttons.get(selected)
 		if (!el) return
 		bar.style.setProperty("--x", `${el.offsetLeft}px`)
+		bar.style.setProperty("--y", `${el.offsetTop}px`)
 		bar.style.setProperty("--w", `${el.offsetWidth}px`)
+		bar.style.setProperty("--h", `${el.offsetHeight}px`)
 	}
 
 	createEffect(() => props.value, (value) => {

@@ -1,6 +1,4 @@
 .tabs {
-	grid-column: 1 / 5;
-	grid-row: 6;
 	position: relative;
 	display: flex;
 	padding: 4px;
@@ -10,11 +8,11 @@
 
 .tab-ind {
 	position: absolute;
-	top: 4px;
-	bottom: 4px;
+	top: 0;
 	left: 0;
-	width: var(--w, 0);
-	transform: translateX(var(--x, 0));
+	width: var(--w);
+	height: var(--h);
+	transform: translate(var(--x), var(--y));
 	border-radius: 3.2cqw;
 	background-color: var(--surface);
 	box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
