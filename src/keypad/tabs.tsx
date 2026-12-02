@@ -8,12 +8,12 @@ const TABS = [
 	{ id: "dur", label: "Duration" },
 ] as const
 
-export type Panel = (typeof TABS)[number]["id"]
+export type PanelKind = (typeof TABS)[number]["id"]
 
-export const Tabs = (props: { value: Panel, onChange: (p: Panel) => void }) => {
+export const Tabs = (props: { value: PanelKind, onChange: (p: PanelKind) => void }) => {
 	let bar: HTMLDivElement
-	let selected: Panel | undefined
-	const buttons = new Map<Panel, HTMLButtonElement>()
+	let selected: PanelKind | undefined
+	const buttons = new Map<PanelKind, HTMLButtonElement>()
 
 	const place = () => {
 		const el = selected && buttons.get(selected)
