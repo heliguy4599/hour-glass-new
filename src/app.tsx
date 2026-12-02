@@ -10,7 +10,7 @@ export const App = () => {
 	return <main class="app">
 		<Display />
 		<Keypad
-			shape="tall"
+			shape="short"
 			panel={panel()}
 			onPress={(k) => console.log(k)}
 			onPanelChange={setPanel}

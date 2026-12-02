@@ -1,7 +1,7 @@
 .keypad {
 	display: grid;
 	grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-	gap: 6px;
+	gap: 9px;
 	container-type: inline-size;
 }
 
@@ -16,6 +16,39 @@
 		"swap swap swap swap ops"
 		"tabs tabs tabs tabs eq"
 	;
+}
+
+.keypad[data-shape="wide"] {
+	--cols: 6;
+	--rows: 5;
+	grid-template-areas:
+		"edit edit edit edit edit ops"
+		"tabs swap swap swap swap ops"
+		"tabs swap swap swap swap ops"
+		"tabs swap swap swap swap ops"
+		"tabs swap swap swap swap eq"
+	;
+}
+
+.keypad[data-shape="short"] {
+	--cols: 8;
+	--rows: 4;
+	grid-template-areas:
+		"tabs swap swap swap swap ops edit edit"
+		"tabs swap swap swap swap ops edit edit"
+		"tabs swap swap swap swap ops edit edit"
+		"tabs swap swap swap swap ops eq   eq"
+	;
+
+	.key[data-key="backspace"],
+	.key[data-key="="] {
+		grid-column: span 2;
+		aspect-ratio: auto;
+	}
+}
+
+.keypad:not([data-shape="tall"]) .tabs {
+	flex-direction: column;
 }
 
 .region {

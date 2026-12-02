@@ -5,7 +5,7 @@ const TABS = [
 	{ id: "num", label: "123" },
 	{ id: "date", label: "Date" },
 	{ id: "time", label: "Time" },
-	{ id: "dur", label: "Duration" },
+	{ id: "dur", label: "Span" },
 ] as const
 
 export type PanelKind = (typeof TABS)[number]["id"]
