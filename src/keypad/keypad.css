@@ -1,54 +1,28 @@
 .keypad {
 	display: grid;
-	grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-	gap: 9px;
-	container-type: inline-size;
-}
+	grid-template-columns: repeat(var(--cols), var(--k));
+	grid-template-rows: repeat(var(--rows), var(--k));
+	gap: var(--gap);
 
-.keypad[data-shape="tall"] {
-	--cols: 5;
-	--rows: 6;
-	grid-template-areas:
-		"edit edit edit edit edit"
-		"swap swap swap swap ops"
-		"swap swap swap swap ops"
-		"swap swap swap swap ops"
-		"swap swap swap swap ops"
-		"tabs tabs tabs tabs eq"
-	;
-}
-
-.keypad[data-shape="wide"] {
-	--cols: 6;
-	--rows: 5;
-	grid-template-areas:
-		"edit edit edit edit edit ops"
-		"tabs swap swap swap swap ops"
-		"tabs swap swap swap swap ops"
-		"tabs swap swap swap swap ops"
-		"tabs swap swap swap swap eq"
-	;
-}
-
-.keypad[data-shape="short"] {
-	--cols: 8;
-	--rows: 4;
-	grid-template-areas:
-		"tabs swap swap swap swap ops edit edit"
-		"tabs swap swap swap swap ops edit edit"
-		"tabs swap swap swap swap ops edit edit"
-		"tabs swap swap swap swap ops eq   eq"
-	;
-
-	.key[data-key="backspace"],
-	.key[data-key="="] {
+	&[data-shape="short"] .key:is([data-key="backspace"], [data-key="="]) {
 		grid-column: span 2;
-		aspect-ratio: auto;
 	}
-}
 
-.keypad:not([data-shape="tall"]) .tabs {
-	flex-direction: column;
+	&:not([data-shape="tall"]) .tabs {
+		flex-direction: column;
+	}
+
+	&[data-expand-pickers] .picker {
+		grid-area: pick;
+	}
+
+	&:not([data-expand-pickers]):not([data-panel="num"]) .numeric {
+		display: none;
+	}
+
+	&:not([data-expand-pickers])[data-panel="num"] .picker {
+		display: none;
+	}
 }
 
 .region {
@@ -78,19 +52,14 @@
 	grid-area: tabs;
 }
 
-.keypad:not([data-panel="num"]) .numeric {
-	display: none;
-}
-
-.keypad[data-panel="num"] .picker {
-	display: none;
+.picker {
+	grid-template: none;
 }
 
 .key {
-	aspect-ratio: 1;
 	display: grid;
 	place-items: center;
-	border-radius: 3.5cqw;
+	border-radius: calc(var(--k) * 0.2);
 	background-color: var(--key);
 	font-size: 24px;
 
@@ -129,4 +98,8 @@
 .key:active,
 .key[data-pressed] {
 	filter: brightness(0.9);
+}
+
+.key.key:is([data-key="backspace"]) {
+	background-color: var(--danger-soft);
 }

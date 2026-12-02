@@ -23,10 +23,12 @@ export const Tabs = (props: TabsProps) => {
 	const place = () => {
 		const el = selected && buttons.get(selected)
 		if (!el) return
-		bar.style.setProperty("--x", `${el.offsetLeft}px`)
-		bar.style.setProperty("--y", `${el.offsetTop}px`)
-		bar.style.setProperty("--w", `${el.offsetWidth}px`)
-		bar.style.setProperty("--h", `${el.offsetHeight}px`)
+		const b = bar.getBoundingClientRect()
+		const r = el.getBoundingClientRect()
+		bar.style.setProperty("--x", `${r.left - b.left}px`)
+		bar.style.setProperty("--y", `${r.top - b.top}px`)
+		bar.style.setProperty("--w", `${r.width}px`)
+		bar.style.setProperty("--h", `${r.height}px`)
 	}
 
 	createEffect(() => props.value, (value) => {

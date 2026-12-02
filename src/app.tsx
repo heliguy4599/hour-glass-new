@@ -1,19 +1,41 @@
-import { createSignal } from "solid-js"
-import { Keypad } from "./keypad/keypad"
+import { createMemo, createSignal, onCleanup } from "solid-js"
+import { chooseLayout, SIZES } from "./choose-layout"
 import type { PanelKind } from "./keypad/tabs"
-import { Display } from "./display"
 
 import "./app.css"
+import { Keypad } from "./keypad/keypad"
+import { Display } from "./display"
 
 export const App = () => {
 	const [panel, setPanel] = createSignal<PanelKind>("num")
-	return <main class="app">
+	const [space, setSpace] = createSignal({ w: 0, h: 0 })
+	const ruler = new ResizeObserver(([entry]) => {
+		const { inlineSize: w, blockSize: h } = entry.contentBoxSize[0]
+		setSpace({ w, h })
+	})
+	onCleanup(() => ruler.disconnect())
+
+	const layout = createMemo(() => chooseLayout(space().w, space().h))
+
+	return <main
+		class="app"
+		data-display={layout().displayAt}
+		style={{
+			"--k": `${layout().keySizePx}px`,
+			"--gap": `${SIZES.gap}px`,
+			"--panel-gap": `${SIZES.panelGap}px`,
+			"--block-w": `${layout().blockSize.w}px`,
+			"--block-h": `${layout().blockSize.h}px`,
+		}}
+	>
+		<div class="ruler" aria-hidden="true" ref={(el) => ruler.observe(el)} />
 		<Display />
 		<Keypad
-			shape="short"
+			shape={layout().shape}
+			expandPickers={layout().expandPickers}
 			panel={panel()}
-			onPress={(k) => console.log(k)}
 			onPanelChange={setPanel}
+			onPress={(k) => console.log(k)}
 		/>
 	</main>
 }

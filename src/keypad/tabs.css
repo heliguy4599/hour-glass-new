@@ -3,7 +3,7 @@
 	display: flex;
 	padding: 4px;
 	background: var(--key);
-	border-radius: 4cqw;
+	border-radius: calc(var(--k) * 0.22);
 }
 
 .tab-ind {
@@ -13,12 +13,13 @@
 	width: var(--w);
 	height: var(--h);
 	transform: translate(var(--x), var(--y));
-	border-radius: 3.2cqw;
+	border-radius: calc(var(--k) * 0.22 - 4px);
 	background-color: var(--surface);
 	box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
 	transition:
 		transform 0.22s cubic-bezier(0.3, 0.7, 0.3, 1),
-		width 0.22s cubic-bezier(0.3, 0.7, 0.3, 1);
+		width 0.22s cubic-bezier(0.3, 0.7, 0.3, 1),
+		height 0.22s cubic-bezier(0.3, 0.7, 0.3, 1);
 }
 
 .tabs button {
