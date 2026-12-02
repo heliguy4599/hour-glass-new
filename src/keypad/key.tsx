@@ -11,5 +11,10 @@ export const Key = (props: KeyProps) => {
 		data-key={props.def.key}
 		aria-label={props.def.aria}
 		onClick={() => props.onPress(props.def.key)}
-	>{props.def.icon ? <props.def.icon size={22} aria-hidden="true" /> : props.def.label}</button>
+	>
+		{props.def.icon
+			? <props.def.icon size={22} aria-hidden="true" />
+			: <span class="key-label" aria-hidden="true">{props.def.label}</span>
+		}
+	</button>
 }
