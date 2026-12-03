@@ -1,4 +1,3 @@
-import { tick } from "../haptics"
 import type { KeyDef, KeyName } from "./keys"
 
 export type KeyProps = {
@@ -14,10 +13,7 @@ export const Key = (props: KeyProps) => {
 		class={`key ${props.def.kind}`}
 		data-key={props.def.key}
 		aria-label={props.def.aria}
-		onClick={() => {
-			tick()
-			props.onPress(props.def.key)
-		}}
+		onClick={() => props.onPress(props.def.key)}
 
 		onPointerDown={(e) => { pressedAt = performance.now(); e.currentTarget.dataset.pressed = "" }}
 		onPointerUp={(e) => release(e.currentTarget)}
