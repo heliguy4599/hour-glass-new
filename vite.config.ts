@@ -9,7 +9,7 @@ export default defineConfig({
 		solid(),
 		VitePWA({
 			registerType: "autoUpdate",
-			pwaAssets: { image: "public/favicon" },
+			pwaAssets: { image: "public/favicon.svg", injectThemeColor: false },
 			manifest: {
 				name: "Hourglass",
 				short_name: "Hourglass",
