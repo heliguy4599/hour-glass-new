@@ -1,9 +1,13 @@
-import solid from '@solidjs/vite-plugin'
-import { defineConfig } from 'vite'
+import { execSync } from "node:child_process"
+import solid from "@solidjs/vite-plugin"
+import { defineConfig } from "vite"
 import { VitePWA } from "vite-plugin-pwa"
 
+const commit = (process.env.GITHUB_SHA ?? execSync("git rev-parse HEAD").toString()).trim().slice(0, 7)
+
 export default defineConfig({
-	devtools: { apply: 'serve' },
+	define: { __COMMIT__: JSON.stringify(commit) },
+	devtools: { apply: "serve" },
 	base: "/hour-glass-new/",
 	plugins: [
 		solid(),

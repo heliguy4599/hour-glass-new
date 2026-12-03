@@ -29,6 +29,7 @@ export const App = () => {
 		}}
 	>
 		<div class="ruler" aria-hidden="true" ref={(el) => ruler.observe(el)} />
+		<div class="build-tag">{import.meta.env.DEV ? "Live" : `Built from: ${__COMMIT__}`}</div>
 		<Display />
 		<Keypad
 			shape={layout().shape}

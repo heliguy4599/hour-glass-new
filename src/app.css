@@ -11,6 +11,17 @@
 	pointer-events: none;
 }
 
+.build-tag {
+	position: fixed;
+	top: env(safe-area-inset-top);
+	left: 50%;
+	transform: translateX(-50%);
+	font: 11px ui-monospace, monospace;
+	color: var(--muted);
+	opacity: 0.6;
+	pointer-events: none;
+}
+
 .app {
 	flex: 1;
 	display: flex;
