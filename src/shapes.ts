@@ -2,24 +2,24 @@ export type Shape = "tall" | "wide" | "short"
 
 export const SHAPES: Record<Shape, readonly string[]> = {
 	tall: [
-		"edit edit edit edit edit",
+		"edit edit edit edit ops ",
 		"swap swap swap swap ops ",
 		"swap swap swap swap ops ",
 		"swap swap swap swap ops ",
-		"swap swap swap swap ops ",
-		"tabs tabs tabs tabs eq  ",
+		"swap swap swap swap eq  ",
+		"tabs tabs tabs tabs back",
 	],
 	wide: [
-		"edit edit edit edit edit ops",
-		"tabs swap swap swap swap ops",
-		"tabs swap swap swap swap ops",
-		"tabs swap swap swap swap ops",
-		"tabs swap swap swap swap eq ",
+		"edit edit edit edit back ops ",
+		"tabs swap swap swap swap ops ",
+		"tabs swap swap swap swap ops ",
+		"tabs swap swap swap swap ops ",
+		"tabs swap swap swap swap eq  ",
 	],
 	short: [
 		"tabs swap swap swap swap ops edit edit",
 		"tabs swap swap swap swap ops edit edit",
-		"tabs swap swap swap swap ops edit edit",
+		"tabs swap swap swap swap ops back back",
 		"tabs swap swap swap swap ops eq   eq  ",
 	],
 }

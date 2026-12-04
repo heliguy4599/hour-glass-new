@@ -5,7 +5,7 @@ import ArrowRight from "@lucide/solid/icons/arrow-right"
 import Space from "@lucide/solid/icons/space"
 import Parentheses from "@lucide/solid/icons/parentheses"
 
-export type KeyKind = "digit" | "fn" | "unit" | "op" | "eq"
+export type KeyKind = "digit" | "fn" | "unit" | "op" | "eq" | "back"
 
 export type KeyDef<Id extends string = string> = {
 	key: Id,
@@ -21,7 +21,6 @@ const _CONTROL_KEYS = [
 	{ key: "right", label: "→", kind: "fn", icon: ArrowRight, aria: "Cursor right" },
 	{ key: "paren", label: "( )", kind: "fn", icon: Parentheses, aria: "Insert parenthesis" },
 	{ key: "space", label: "␣", kind: "fn", icon: Space, aria: "Insert space" },
-	{ key: "backspace", label: "⌫", kind: "fn", icon: Delete, aria: "Backspace" },
 ] as const satisfies KeyDefs
 
 const _NUMERIC_KEYS = [
@@ -57,9 +56,20 @@ const _EQ_KEYS = [
 	{ key: "=", label: "=", kind: "eq", aria: "Equals" },
 ] as const satisfies KeyDefs
 
-export type KeyName = (typeof _CONTROL_KEYS | typeof _NUMERIC_KEYS | typeof _OPERATOR_KEYS | typeof _EQ_KEYS)[number]["key"]
+const _BACK_KEYS = [
+	{ key: "backspace", label: "⌫", kind: "back", icon: Delete, aria: "Backspace" },
+] as const satisfies KeyDefs
+
+export type KeyName = (
+	typeof _CONTROL_KEYS
+	| typeof _NUMERIC_KEYS
+	| typeof _OPERATOR_KEYS
+	| typeof _EQ_KEYS
+	| typeof _BACK_KEYS
+)[number]["key"]
 
 export const CONTROL_KEYS: readonly KeyDef<KeyName>[] = _CONTROL_KEYS
 export const NUMERIC_KEYS: readonly KeyDef<KeyName>[] = _NUMERIC_KEYS
 export const OPERATOR_KEYS: readonly KeyDef<KeyName>[] = _OPERATOR_KEYS
 export const EQ_KEYS: readonly KeyDef<KeyName>[] = _EQ_KEYS
+export const BACK_KEYS: readonly KeyDef<KeyName>[] = _BACK_KEYS

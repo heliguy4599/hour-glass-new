@@ -1,6 +1,6 @@
 import { Region } from "./region"
 import { Tabs, type PanelKind } from "./tabs"
-import { CONTROL_KEYS, NUMERIC_KEYS, OPERATOR_KEYS, EQ_KEYS, type KeyName } from "./keys"
+import { CONTROL_KEYS, NUMERIC_KEYS, OPERATOR_KEYS, EQ_KEYS, BACK_KEYS, type KeyName } from "./keys"
 import { shapeAreas, type Shape } from "../shapes"
 
 import "./keypad.css"
@@ -31,6 +31,7 @@ export const Keypad = (props: KeypadProps) => {
 		<div class="region picker">{props.panel} picker</div>
 		<Region name="ops" keys={OPERATOR_KEYS} onPress={props.onPress}></Region>
 		<Region name="eq" keys={EQ_KEYS} onPress={props.onPress}></Region>
+		<Region name="back" keys={BACK_KEYS} onPress={props.onPress}></Region>
 		<Tabs value={props.panel} onChange={props.onPanelChange} />
 	</div>
 }

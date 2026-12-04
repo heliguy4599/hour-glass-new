@@ -53,6 +53,10 @@
 	grid-area: eq;
 }
 
+.back {
+	grid-area: back;
+}
+
 .tabs {
 	grid-area: tabs;
 }
@@ -130,6 +134,6 @@
 	background-color: var(--accent);
 }
 
-.key[data-key="backspace"] {
+.key.back {
 	background-color: var(--danger-soft);
 }
