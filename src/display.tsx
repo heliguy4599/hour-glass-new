@@ -1,6 +1,6 @@
 import "./display.css"
 
 export const Display = () => <section class="display">
-	<div class="expr">2026 12 25 - 9:30</div>
-	<output class="result">24d 14h 30m</output>
+	<div class="expr">9:32pm - 3h2m</div>
+	<output class="result">6:30pm</output>
 </section>
