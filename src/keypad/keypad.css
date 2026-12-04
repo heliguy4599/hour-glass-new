@@ -40,20 +40,24 @@
 	grid-area: edit;
 }
 
-.numeric,
+.region.unit {
+	grid-area: unit;
+}
+
+.region.numeric,
 .picker {
 	grid-area: swap;
 }
 
-.ops {
+.region.ops {
 	grid-area: ops;
 }
 
-.eq {
+.region.eq {
 	grid-area: eq;
 }
 
-.back {
+.region.back {
 	grid-area: back;
 }
 

@@ -23,26 +23,29 @@ const _CONTROL_KEYS = [
 	{ key: "space", label: "␣", kind: "fn", icon: Space, aria: "Insert space" },
 ] as const satisfies KeyDefs
 
+const _UNIT_KEYS = [
+	{ key: "day", label: "d", kind: "unit", aria: "Days" },
+	{ key: "hour", label: "h", kind: "unit", aria: "Hours" },
+	{ key: "minute", label: "m", kind: "unit", aria: "Minutes" },
+	{ key: "second", label: "s", kind: "unit", aria: "Seconds" },
+] as const satisfies KeyDefs
+
 const _NUMERIC_KEYS = [
 	{ key: "7", label: "7", kind: "digit" },
 	{ key: "8", label: "8", kind: "digit" },
 	{ key: "9", label: "9", kind: "digit" },
-	{ key: "day", label: "d", kind: "unit", aria: "Days" },
 
 	{ key: "4", label: "4", kind: "digit" },
 	{ key: "5", label: "5", kind: "digit" },
 	{ key: "6", label: "6", kind: "digit" },
-	{ key: "hour", label: "h", kind: "unit", aria: "Hours" },
 
 	{ key: "1", label: "1", kind: "digit" },
 	{ key: "2", label: "2", kind: "digit" },
 	{ key: "3", label: "3", kind: "digit" },
-	{ key: "minute", label: "m", kind: "unit", aria: "Minutes" },
 
 	{ key: ":", label: ":", kind: "fn", aria: "Colon" },
 	{ key: "0", label: "0", kind: "digit" },
 	{ key: ".", label: ".", kind: "fn", aria: "Decimal point" },
-	{ key: "second", label: "s", kind: "unit", aria: "Seconds" },
 ] as const satisfies KeyDefs
 
 const _OPERATOR_KEYS = [
@@ -62,6 +65,7 @@ const _BACK_KEYS = [
 
 export type KeyName = (
 	typeof _CONTROL_KEYS
+	| typeof _UNIT_KEYS
 	| typeof _NUMERIC_KEYS
 	| typeof _OPERATOR_KEYS
 	| typeof _EQ_KEYS
@@ -69,6 +73,7 @@ export type KeyName = (
 )[number]["key"]
 
 export const CONTROL_KEYS: readonly KeyDef<KeyName>[] = _CONTROL_KEYS
+export const UNIT_KEYS: readonly KeyDef<KeyName>[] = _UNIT_KEYS
 export const NUMERIC_KEYS: readonly KeyDef<KeyName>[] = _NUMERIC_KEYS
 export const OPERATOR_KEYS: readonly KeyDef<KeyName>[] = _OPERATOR_KEYS
 export const EQ_KEYS: readonly KeyDef<KeyName>[] = _EQ_KEYS
