@@ -5,10 +5,11 @@
 	container-type: size;
 	box-sizing: border-box;
 	height: 100dvh;
-	padding: var(--app-gap);
 	display: flex;
 	flex-direction: column;
 	gap: var(--app-gap);
+
+	padding: max(var(--app-gap), env(safe-area-inset-top)) max(var(--app-gap), env(safe-area-inset-right)) max(var(--app-gap), env(safe-area-inset-bottom)) max(var(--app-gap), env(safe-area-inset-left));
 }
 
 .app .keypad-container {
