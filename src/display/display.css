@@ -1,6 +1,7 @@
 .display {
 	flex: 1;
-	min-height: 96px;
+	min-width: var(--display-min, 96px);
+	min-height: var(--display-min, 96px);
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;

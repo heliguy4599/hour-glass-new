@@ -1,0 +1,97 @@
+@property --key-color {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+
+.key {
+	--key-color: var(--key);
+	color: var(--ink);
+	background-color: color-mix(var(--key-color), black 25%);
+	border: none;
+	border-radius: var(--radius);
+	padding: 0;
+	cursor: pointer;
+	margin-bottom: 2px;
+
+	@media (prefers-color-scheme: dark) {
+		background-color: color-mix(var(--key-color), black 10%);
+	}
+}
+
+.key:focus:not(:focus-visible) {
+	outline: none;
+}
+
+.key .key-top {
+	height: 100%;
+	display: grid;
+	border-radius: var(--radius);
+	border: color-mix(var(--key-color), #00000040) solid 1px;
+	place-items: center;
+	font-size: 24px;
+	transform: translateY(-9px);
+	transition: transform 400ms cubic-bezier(.3, .7, .4, 1), filter 400ms;
+	background: linear-gradient(var(--key-color), 85%, color-mix(var(--key-color), black 10%));
+	filter: 0;
+	line-height: 1;
+	white-space: pre-line;
+
+	@media (prefers-color-scheme: dark) {
+		background: linear-gradient(color-mix(var(--key-color), white 10%), 15%, var(--key-color));
+		border: color-mix(var(--key-color), #FFFFFF40) solid 1px;
+	}
+}
+
+.key:active {
+	transition: --key-color 200ms 1s;
+}
+
+.key:active .key-top {
+	transform: translateY(-2px);
+	transition: transform 34ms, --key-color 200ms 1s;
+	filter: brightness(105%);
+	user-select: none;
+
+	@media (prefers-color-scheme: dark) {
+		filter: brightness(125%);
+	}
+}
+
+.key[data-kind="picker"] {
+	--key-color: var(--date);
+	color: var(--dateInk);
+}
+
+.key[data-kind="ampm"] {
+	--key-color: var(--time);
+	color: var(--timeInk);
+}
+
+.key[data-kind="paren"] {
+	--key-color: var(--panel);
+}
+
+.key.equals {
+	color: var(--accentInk);
+	--key-color: var(--accent);
+}
+
+.key.back {
+	--key-color: var(--destructiveish);
+}
+
+.key.back:active,
+.key.back:active .key-top {
+	--key-color: var(--destructive);
+}
+
+.key.operator {
+	--key-color: var(--accentish);
+	color: var(--accentishInk);
+}
+
+.key.unit {
+	--key-color: var(--unit);
+	color: var(--unitInk);
+}

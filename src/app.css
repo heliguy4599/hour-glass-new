@@ -1,0 +1,40 @@
+.app {
+	--app-gap: 12px;
+	--display-min: 96px;
+
+	container-type: size;
+	box-sizing: border-box;
+	height: 100dvh;
+	padding: var(--app-gap);
+	display: flex;
+	flex-direction: column;
+	gap: var(--app-gap);
+}
+
+.app .keypad-container {
+	flex: none;
+	align-self: center;
+	width: min(100cqw, 100cqh - var(--display-min) - var(--app-gap));
+}
+
+@media (orientation: landscape) {
+	.app {
+		--display-min: 220px;
+		flex-direction: row;
+	}
+
+	.app .keypad-container {
+		width: min(100cqh, 100cqw - var(--display-min) - var(--app-gap));
+	}
+}
+
+.build-tag {
+	position: fixed;
+	top: env(safe-area-inset-top);
+	left: 50%;
+	transform: translateX(-50%);
+	font: 11px ui-monospace, monospace;
+	color: var(--muted);
+	opacity: 0.6;
+	pointer-events: none;
+}

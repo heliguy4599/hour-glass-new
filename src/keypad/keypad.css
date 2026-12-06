@@ -1,0 +1,33 @@
+.keypad-container {
+	container-type: inline-size;
+}
+
+.keypad {
+	--gap: 10px;
+	padding-top: 9px;
+	display: grid;
+	gap: var(--gap);
+	grid-auto-rows: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols));
+	grid-template-columns: repeat(var(--cols), 1fr);
+}
+
+.keypad[data-orientation="orientation"] {
+	--cols: 7;
+	grid-template-areas:
+		"picker 7     8 9   days    div back  "
+		"ampm   4     5 6   hours   mul back  "
+		"paren  1     2 3   minutes sub equals"
+		".      colon 0 dot seconds add equals"
+	;
+}
+
+.keypad[data-orientation="vertical"] {
+	--cols: 5;
+	grid-template-areas:
+		"picker ampm  paren back    div"
+		"7      8     9     days    mul"
+		"4      5     6     hours   sub"
+		"1      2     3     minutes add"
+		"colon  0     dot   seconds equals"
+	;
+}
