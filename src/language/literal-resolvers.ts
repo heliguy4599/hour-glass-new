@@ -1,10 +1,10 @@
 import { DurationSuffix, type Token } from "./tokenizer.ts"
 import { ParseError } from "./parser-core.ts"
 
-const MS_PER_SECOND = 1_000
-const MS_PER_MINUTE = 60_000
-const MS_PER_HOUR = 3_600_000
-const MS_PER_DAY = 86_400_000
+export const MS_PER_SECOND = 1_000
+export const MS_PER_MINUTE = 60_000
+export const MS_PER_HOUR = 3_600_000
+export const MS_PER_DAY = 86_400_000
 
 export const resolveTime = (token: Token<"Time">): number => {
 	const { span, hour, minute, second, suffix } = token

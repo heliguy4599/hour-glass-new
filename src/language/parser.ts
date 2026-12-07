@@ -2,16 +2,14 @@ import { lex } from "./tokenizer.ts"
 import { mergeSpans, ParseError, TokenCursor, type Expr } from "./parser-core.ts"
 import { resolveDate, resolveDuration, resolveTime } from "./literal-resolvers.ts"
 
-export type Result<T> = { ok: true, value: T } | { ok: false, error: ParseError }
-
-export const parse = (input: string): Result<Expr> => {
+export const parse = (input: string): Expr | ParseError => {
 	const cursor = new TokenCursor(lex(input))
 	try {
 		const expr = parseExpression(cursor)
 		cursor.expect("EOF", "Unexpected trailing input")
-		return { ok: true, value: expr }
+		return expr
 	} catch (error) {
-		if (error instanceof ParseError) return { ok: false, error }
+		if (error instanceof ParseError) return error
 		throw error
 	}
 }

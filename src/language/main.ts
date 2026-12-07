@@ -1,18 +1,30 @@
+import { EvalError } from "./eval-core.ts"
+import { evaluate } from "./evaluator.ts"
+import { ParseError } from "./parser-core.ts"
 import { parse } from "./parser.ts"
 
-const input = "12.5 * 2026.10.12 - 22:44 / 8h30m"
+// const input = "12.5 * 2026.10.12 - 22:44 / 8h30m"
+const input = "(2026.10.12 - 2026.8.4) * 2.5"
 
 console.log(`Input: "${input}"\n`)
 
-const result = parse(input)
+const parsed = parse(input)
 
-if (result.ok) {
-	console.dir(result.value, { depth: null, colors: true })
-} else {
-	const [start, end] = result.error.span
+if (parsed instanceof ParseError) {
+	const [start, end] = parsed.span
 	const caretWidth = Math.max(1, end - start)
-	
-	console.error(`Parse Error: ${result.error.message}`)
+	console.error(`Parse Error: ${parsed.message}`)
 	console.error(`  ${input}`)
 	console.error(`  ${" ".repeat(start)}${"^".repeat(caretWidth)}`)
+} else {
+	const ran = evaluate(parsed)
+	if (ran instanceof EvalError) {
+		const [start, end] = ran.span
+		const caretWidth = Math.max(1, end - start)
+		console.error(`Eval Error: ${ran.message}`)
+		console.error(`  ${input}`)
+		console.error(`  ${" ".repeat(start)}${"^".repeat(caretWidth)}`)
+	} else {
+		console.log(`Answer: ${ran[1]} (${ran[0]})`)
+	}
 }
