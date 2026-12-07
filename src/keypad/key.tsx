@@ -21,8 +21,7 @@ export const Key = (props: KeyProps) => {
 	>
 		<span class="key-top">
 			<Show when={props.def.icon} fallback={props.def.label}>
-				<Icon size={22} aria-hidden="true" />
-				<Show when={props.def.showLabelWithIcon}>{props.def.label}</Show>
+				<Icon aria-hidden="true" />
 			</Show>
 		</span>
 	</button>

@@ -4,7 +4,6 @@ export type KeyClass = "digit" | "operator" | "equals" | "unit" | "back" | "meta
 
 type Icon = {
 	icon: LucideIcon,
-	showLabelWithIcon?: true,
 	aria: string,
 	label?: never,
 }
@@ -12,7 +11,6 @@ type Label = {
 	label: string,
 	aria?: string,
 	icon?: never,
-	showLabelWithIcon?: never,
 }
 export type KeyDef<K extends string = string> = Readonly<{
 	kind: K,

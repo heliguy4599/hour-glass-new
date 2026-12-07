@@ -3,26 +3,11 @@
 }
 
 .keypad {
-	--gap: 10px;
-	padding-top: 9px;
+	padding-top: var(--kp-pad);
 	display: grid;
-	gap: var(--gap);
-	grid-auto-rows: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols));
-	grid-template-columns: repeat(var(--cols), 1fr);
-}
-
-.keypad[data-orientation="orientation"] {
-	--cols: 7;
-	grid-template-areas:
-		"picker 7     8 9   days    div back  "
-		"ampm   4     5 6   hours   mul back  "
-		"paren  1     2 3   minutes sub equals"
-		".      colon 0 dot seconds add equals"
-	;
-}
-
-.keypad[data-orientation="vertical"] {
-	--cols: 5;
+	gap: var(--kp-gap);
+	grid-template-columns: repeat(var(--kp-cols), 1fr);
+	grid-auto-rows: calc((100cqi - (var(--kp-cols) - 1) * var(--kp-gap)) / var(--kp-cols));
 	grid-template-areas:
 		"picker ampm  paren back    div"
 		"7      8     9     days    mul"
@@ -30,4 +15,15 @@
 		"1      2     3     minutes add"
 		"colon  0     dot   seconds equals"
 	;
+}
+
+@media (orientation: landscape) {
+	.keypad {
+		grid-template-areas:
+			"picker 7     8 9   days    div back  "
+			"ampm   4     5 6   hours   mul back  "
+			"paren  1     2 3   minutes sub equals"
+			".      colon 0 dot seconds add equals"
+		;
+	}
 }

@@ -2,6 +2,15 @@
 	--app-gap: 12px;
 	--display-min: 96px;
 
+	--kp-gap: 10px;
+	--kp-pad: 9px;
+	--kp-key-max: 88px;
+	--kp-cols: 5;
+	--kp-rows: 5;
+
+	--avail-w: 100cqw;
+	--avail-h: calc(100cqh);
+
 	container-type: size;
 	box-sizing: border-box;
 	height: 100dvh;
@@ -21,12 +30,18 @@
 @media (orientation: landscape) {
 	.app {
 		--display-min: 220px;
+		--kp-cols: 7;
+		--kp-rows: 4;
+		--avail-w: calc(100cqw - var(--display-min) - var(--app-gap));
+		--avail-h: 100cqh;
 		flex-direction: row;
 	}
+}
 
-	.app .keypad-container {
-		width: min(100cqh, 100cqw - var(--display-min) - var(--app-gap));
-	}
+.app .keypad-container {
+	flex: none;
+	align-self: center;
+	width: min(var(--avail-w), (var(--avail-h) - var(--kp-pad) - (var(--kp-rows) - 1) * var(--kp-gap)) / var(--kp-rows) * var(--kp-cols) + (var(--kp-cols) - 1) * var(--kp-gap), var(--kp-cols) * var(--kp-key-max) + (var(--kp-cols) - 1) * var(--kp-gap));
 }
 
 .build-tag {
@@ -35,7 +50,7 @@
 	left: 50%;
 	transform: translateX(-50%);
 	font: 11px ui-monospace, monospace;
-	color: var(--muted);
+	color: var(--inkMuted);
 	opacity: 0.6;
 	pointer-events: none;
 }
