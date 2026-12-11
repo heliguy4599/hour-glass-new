@@ -117,8 +117,11 @@ const singleCharTokens: Record<string, "LParen" | "RParen" | OpKinds> = {
 	")": "RParen",
 	"+": "Add",
 	"-": "Sub",
+	"−": "Sub",
 	"*": "Mul",
+	"×": "Mul",
 	"/": "Div",
+	"÷": "Div",
 }
 
 function* lexRaw(input: string): Generator<Token, void, unknown> {
