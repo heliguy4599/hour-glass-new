@@ -1,0 +1,74 @@
+const END_REGEX = /[\d.)a-z]\s*$/i
+const TIME_BEFORE_CARET_REGEX = /\d+:\d+(?::\d+(?:\.\d+)?)?(am|pm)?$/i
+
+export class Editor {
+	#inputElement: HTMLInputElement | undefined
+	get input(): HTMLInputElement {
+		if (!this.#inputElement) throw new Error("Editor used before its input field was attached")
+		return this.#inputElement
+	}
+	set input(v: HTMLInputElement) {
+		this.#inputElement = v
+	}
+
+	get #range(): [number, number] {
+		const end = this.input.value.length
+		return [this.input.selectionStart ?? end, this.input.selectionEnd ?? end]
+	}
+
+	#changed(): void {
+		this.input.dispatchEvent(new Event("input", { bubbles: true }))
+		if (document.activeElement !== this.input) this.input.focus({ preventScroll: true })
+	}
+
+	before(): string {
+		return this.input.value.slice(0, this.#range[0])
+	}
+
+	insert(text: string): void {
+		const [start, end] = this.#range
+		this.replaceRange(text, start, end)
+	}
+
+	replaceBefore(count: number, text: string): void {
+		const [start] = this.#range
+		this.replaceRange(text, Math.max(0, start - count), start)
+	}
+
+	backspace(): void {
+		const [start, end] = this.#range
+		if (start !== end) return this.replaceRange("", start, end)
+		if (start === 0) return
+		const op = / [+−×÷] $/.exec(this.before())
+		this.replaceBefore(op ? 3 : 1, "")
+	}
+
+	replaceRange(text: string, start: number, end: number) {
+		this.input.setRangeText(text, start, end, "end")
+		this.#changed()
+	}
+
+	set(text: string): void {
+		this.replaceRange(text, 0, this.input.value.length)
+	}
+
+	paren(): void {
+		const before = this.before()
+		let depth = 0
+		for (const c of before) {
+			depth += c === "(" ? 1 : c === ")" ? -1 : 0
+		}
+		this.insert(depth > 0 && END_REGEX.test(before) ? ")" : "(")
+	}
+
+	ampm(): void {
+		const match = TIME_BEFORE_CARET_REGEX.exec(this.before())
+		if (!match) return
+		const suffix = match[1]?.toLowerCase()
+		if (!suffix) {
+			this.insert("am")
+		} else {
+			this.replaceBefore(2, suffix === "am" ? "pm" : "")
+		}
+	}
+}

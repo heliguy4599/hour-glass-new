@@ -18,16 +18,28 @@
 }
 
 .expr {
+	font: inherit;
 	font-size: 26px;
 	font-variant-numeric: tabular-nums;
 	line-height: 1.5;
-	overflow-y: auto;
-	overflow-wrap: anywhere;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 0;
+	width: 100%;
+	min-width: 0;
+	outline: none;
+	caret-color: var(--accent);
 }
 
-.result {
-	text-align: right;
-	font-size: clamp(26px, 8vw, 36px);
-	font-weight: 650;
-	font-variant-numeric: tabular-nums;
+.result.preview {
+	color: var(--inkMuted);
+	font-weight: 400;
+	font-size: 22px;
+}
+
+.result.error {
+	color: var(--destructive);
+	font-size: 16px;
+	font-weight: 500;
 }
