@@ -1,5 +1,5 @@
 import { MS_PER_DAY, MS_PER_HOUR, MS_PER_MINUTE, MS_PER_SECOND } from "./literal-resolvers.ts"
-import type { EvalValue } from "./eval-core.ts"
+import { MAX_TIME_MS, type EvalValue } from "./eval-core.ts"
 
 export type FormatOptions = {
 	locale?: string,
@@ -7,7 +7,6 @@ export type FormatOptions = {
 }
 
 const MINUS = "\u2212"
-const MAX_DATE_MS = 8.64e15 // the top-out of JS's Date
 
 const plain = (n: number, maxFraction: number): string => new Intl.NumberFormat(
 	"en-US",
@@ -87,7 +86,7 @@ export const formatValue = ([kind, value]: EvalValue, opts: FormatOptions = {}):
 			return clock(t, opts.hour12 ?? false) + offset
 		}
 		case "Date": {
-			if (!Number.isFinite(value) || Math.abs(value) > MAX_DATE_MS) return "Out of range"
+			if (!Number.isFinite(value) || Math.abs(value) > MAX_TIME_MS) return "Out of range"
 			const ms = Math.round(value)
 			const day = new Intl.DateTimeFormat(opts.locale, {
 				timeZone: "UTC",

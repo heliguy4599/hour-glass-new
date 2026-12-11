@@ -10,3 +10,5 @@ export class EvalError extends Error {
 }
 
 export type EvalValue = [ValueKinds, number]
+
+export const MAX_TIME_MS = 8.64e15 // the top-out of JS's Date
