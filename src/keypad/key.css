@@ -34,14 +34,16 @@
 	font-size: var(--glyph-size);
 	transform: translateY(-9px);
 	transition: transform 400ms cubic-bezier(.3, .7, .4, 1), filter 400ms;
-	/* background: linear-gradient(var(--key-color), 85%, color-mix(in oklab, var(--key-color), black 10%)); */
+	background: linear-gradient(var(--key-color), 85%, color-mix(in oklab, var(--key-color), black 10%));
 	background: var(--key-color);
 	filter: none;
 	line-height: 1;
 	white-space: pre-line;
+	user-select: none;
+	-webkit-user-select: none;
 
 	@media (prefers-color-scheme: dark) {
-		/* background: linear-gradient(color-mix(in oklab, var(--key-color), white 10%), 15%, var(--key-color)); */
+		background: linear-gradient(color-mix(in oklab, var(--key-color), white 10%), 15%, var(--key-color));
 		border: color-mix(in oklab, var(--key-color), #FFFFFF40) solid 1px;
 	}
 
@@ -57,9 +59,8 @@
 
 .key:is(:active, [data-pressed]) .key-top {
 	transform: translateY(-2px);
-	transition: transform 100ms, --key-color 200ms 1s;
+	transition: transform 150ms, --key-color 200ms 1s;
 	filter: brightness(105%);
-	user-select: none;
 
 	@media (prefers-color-scheme: dark) {
 		filter: brightness(125%);

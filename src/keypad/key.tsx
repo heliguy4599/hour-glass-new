@@ -4,7 +4,7 @@ import { type KeyDef } from "./keys"
 
 import "./key.css"
 
-const MIN_PRESS_MS = 10000
+const MIN_PRESS_MS = 151
 
 export type KeyProps = Readonly<{
 	def: KeyDef,
