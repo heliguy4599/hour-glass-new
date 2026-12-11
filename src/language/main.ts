@@ -1,5 +1,6 @@
 import { EvalError } from "./eval-core.ts"
 import { evaluate } from "./evaluator.ts"
+import { formatValue } from "./format.ts"
 import { ParseError } from "./parser-core.ts"
 import { parse } from "./parser.ts"
 
@@ -26,5 +27,6 @@ if (parsed instanceof ParseError) {
 		console.error(`  ${" ".repeat(start)}${"^".repeat(caretWidth)}`)
 	} else {
 		console.log(`Answer: ${ran[1]} (${ran[0]})`)
+		console.log(`Pretty: ${formatValue(ran)}`)
 	}
 }
