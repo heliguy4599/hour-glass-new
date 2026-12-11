@@ -1,5 +1,5 @@
 import { EvalError, MAX_TIME_MS, type EvalValue } from "./eval-core.ts"
-import { opSymbol, unaryTable, binaryTable } from "./op-tables.ts"
+import { unaryTable, unaryMessage, binaryTable, binaryMessage } from "./op-tables.ts"
 import type { Expr } from "./parser-core.ts"
 import type { Span } from "./tokenizer.ts"
 
@@ -21,20 +21,14 @@ const evalExpr = (expr: Expr): EvalValue => {
 		case "UnaryOp": {
 			const operand = evalExpr(expr.expr)
 			const fn = unaryTable[`${expr.op} ${operand[0]}`]
-			if (!fn) throw new EvalError(
-				`Cannot apply unary "${opSymbol[expr.op]}" to ${operand[0]}`,
-				expr.span,
-			)
+			if (!fn) throw new EvalError(unaryMessage(expr.op, operand[0]), expr.span)
 			return checked(fn(operand[1], expr.span), expr.span)
 		}
 		case "BinaryOp": {
 			const left = evalExpr(expr.left)
 			const right = evalExpr(expr.right)
 			const fn = binaryTable[`${expr.op} ${left[0]} ${right[0]}`]
-			if (!fn) throw new EvalError(
-				`Cannot apply "${opSymbol[expr.op]}" to ${left[0]} and ${right[0]}`,
-				expr.span,
-			)
+			if (!fn) throw new EvalError(binaryMessage(expr.op, left[0], right[0]), expr.span)
 			return checked(fn(left[1], right[1], expr.span), expr.span)
 		}
 	}

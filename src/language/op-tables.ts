@@ -1,13 +1,6 @@
 import type { ValueKinds, OpKinds, Span, UnaryOpKinds } from "./tokenizer.ts"
 import { EvalError, type EvalValue } from "./eval-core.ts"
 
-export const opSymbol: Record<OpKinds, string> = {
-	Add: "+",
-	Sub: "-",
-	Mul: "*",
-	Div: "/",
-}
-
 type UnaryFn = (a: number, span: Span) => EvalValue
 
 export const unaryTable: Partial<Record<`${UnaryOpKinds} ${ValueKinds}`, UnaryFn>> = {
@@ -16,6 +9,11 @@ export const unaryTable: Partial<Record<`${UnaryOpKinds} ${ValueKinds}`, UnaryFn
 	"Add Duration": (a) => ["Duration", a],
 	"Sub Duration": (a) => ["Duration", -a],
 }
+
+export const unaryMessage = (op: UnaryOpKinds, kind: ValueKinds): string => ({
+	Add: `"+" doesn't apply to a ${kind}`,
+	Sub: `Can't negate a ${kind}`,
+})[op]
 
 type BinaryFn = (a: number, b: number, span: Span) => EvalValue
 
@@ -55,3 +53,10 @@ export const binaryTable: Partial<
 			return ["Number", a / b]
 	}
 }
+
+export const binaryMessage = (op: OpKinds, left: ValueKinds, right: ValueKinds): string => ({
+	Add: `Can't add a ${left} with a ${right}`,
+	Sub: `Can't subtract a ${right} from a ${left}`,
+	Mul: `Can't multiply a ${left} by a ${right}`,
+	Div: `Can't divide a ${left} by a ${right}`,
+})[op]

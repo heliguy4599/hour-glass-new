@@ -1,12 +1,21 @@
-import { lex } from "./tokenizer.ts"
 import { mergeSpans, ParseError, TokenCursor, type Expr } from "./parser-core.ts"
 import { resolveDate, resolveDuration, resolveTime } from "./literal-resolvers.ts"
 
+const cannotFollowValue = (cursor: TokenCursor): ParseError => {
+	const token = cursor.peek()
+	const { span } = token
+	switch (token.kind) {
+		case "Invalid": return new ParseError(`Unrecognized ${cursor.describe(token)}`, span)
+		case "RParen": return new ParseError(`Unmatched ")"`, span)
+	}
+	return new ParseError(`Missing operator before ${cursor.describe(token)}`, span)
+}
+
 export const parse = (input: string): Expr | ParseError => {
-	const cursor = new TokenCursor(lex(input))
+	const cursor = new TokenCursor(input)
 	try {
 		const expr = parseExpression(cursor)
-		cursor.expect("EOF", "Unexpected trailing input")
+		if (!cursor.at("EOF")) throw cannotFollowValue(cursor)
 		return expr
 	} catch (error) {
 		if (error instanceof ParseError) return error
@@ -100,16 +109,16 @@ const parsePrimary = (cursor: TokenCursor): Expr => {
 		}
 		case "LParen": {
 			const open = cursor.advance()
+			const empty = cursor.match("RParen")
+			if (empty) throw new ParseError("Empty parenthesis", mergeSpans(open.span, empty.span))
 			const expr = parseExpression(cursor)
-			const close = cursor.expect("RParen", "Expected closing ')'")
-			return {
-				kind: "Group",
-				span: mergeSpans(open.span, close.span),
-				expr,
-			}
+			if (cursor.at("EOF")) throw new ParseError(`Missing ")"`, open.span)
+			const close = cursor.match("RParen")
+			if (!close) throw cannotFollowValue(cursor)
+			return { kind: "Group", span: mergeSpans(open.span, close.span), expr }
 		}
-		case "Invalid": throw new ParseError("Invalid token", token.span)
-		case "EOF": throw new ParseError("Unexpected end of input", token.span)
-		default: throw new ParseError(`Unexpected token "${token.kind}"`, token.span)
+		case "Invalid": throw new ParseError(`Unrecognized ${cursor.describe(token)}`, token.span)
+		case "EOF": throw new ParseError("Expression is incomplete", token.span)
+		default: throw new ParseError(`Missing value before ${cursor.describe(token)}`, token.span)
 	}
 }

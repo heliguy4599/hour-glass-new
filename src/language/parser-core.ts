@@ -1,4 +1,4 @@
-import type { UnaryOpKinds, OpKinds, ValueKinds, Span, Token, TokenKinds } from "./tokenizer.ts"
+import { type UnaryOpKinds, type OpKinds, type ValueKinds, type Span, type Token, type TokenKinds, lex, opSymbol } from "./tokenizer.ts"
 
 export const ExprKinds = ["UnaryOp", "BinaryOp", "Group", "Literal"] as const
 export type ExprKinds = typeof ExprKinds[number]
@@ -49,15 +49,29 @@ export const mergeSpans = (start: Span, end: Span): Span => [start[0], end[1]]
 export class TokenCursor {
 	#current: Token
 	readonly #tokens: Iterator<Token>
+	readonly #input: string
 
-	constructor(tokens: Iterator<Token>) {
-		this.#tokens = tokens
+	constructor(input: string) {
+		this.#input = input
+		this.#tokens = lex(input)
 		this.#current = this.#readNext()
 	}
 
 	#readNext(): Token {
 		const result = this.#tokens.next()
-		return result.done ? { kind: "EOF", span: [0, 0] } : result.value
+		const end = this.#input.length
+		return result.done ? { kind: "EOF", span: [end, end] } : result.value
+	}
+
+	describe(token: Token): string {
+		switch (token.kind) {
+			case "EOF": return "end of input"
+			case "Add":
+			case "Sub":
+			case "Mul":
+			case "Div": return `"${opSymbol[token.kind]}"`
+		}
+		return `"${this.#input.slice(token.span[0], token.span[1])}"`
 	}
 
 	peek() {
@@ -83,8 +97,8 @@ export class TokenCursor {
 	expect<K extends TokenKinds>(kind: K, message?: string): Token<K> {
 		if (this.#current.kind === kind) return this.advance() as Token<K>
 		throw new ParseError(this.#current.kind === "Invalid"
-			? "Unexpected invalid token"
-			: (message ?? `Expected ${kind}, got ${this.#current.kind}`),
+			? `Unrecognized ${this.describe(this.#current)}`
+			: (message ?? `Expected ${kind}, got ${this.describe(this.#current)}`),
 			this.#current.span,
 		)
 	}

@@ -45,6 +45,13 @@ export type Token<K extends TokenKinds = TokenKinds> = (
 	never
 )
 
+export const opSymbol: Record<OpKinds, string> = {
+	Add: "+",
+	Sub: "-",
+	Mul: "*",
+	Div: "/",
+}
+
 
 const numRegex = /\d+(?:\.\d+)?(?![.\d])/y
 export const lexNumber = (at: number, input: string): Token<"Number"> | null => {
