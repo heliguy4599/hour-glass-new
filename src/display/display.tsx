@@ -8,11 +8,15 @@ export type DisplayProps = {
 	ref: (el: HTMLInputElement) => void,
 	onInput: (text: string) => void,
 	onSubmit: () => void,
-	result: string,
-	state: DisplayState,
+	previous?: string,
+	note?: { text: string, kind: "preview" | "error" },
 }
 
 export const Display = (props: DisplayProps) => <section class="display">
+	<div class="previous" aria-live="polite">
+		<Show when={props.previous}>{(p) => <>{p()} =</>}</Show>
+	</div>
+	<output class="note" data-kind={props.note?.kind}>{props.note?.text ?? ""}</output>
 	<input
 		class="expr"
 		ref={props.ref}
@@ -30,7 +34,4 @@ export const Display = (props: DisplayProps) => <section class="display">
 			props.onSubmit()
 		}}
 	/>
-	<output class={`result ${props.state}`}>
-		<Show when={props.state !== "empty"}>{props.result}</Show>
-	</output>
 </section>

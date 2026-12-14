@@ -8,6 +8,7 @@ const MIN_PRESS_MS = 151
 
 export type KeyProps = Readonly<{
 	def: KeyDef,
+	disabled: boolean,
 	onPress: (key: KeyDef) => void,
 }>
 
@@ -18,7 +19,7 @@ export const Key = (props: KeyProps) => {
 	onCleanup(() => clearTimeout(releaseTimer))
 
 	const press = (e: PointerEvent) => {
-		if (e.button !== 0) return
+		if (e.button !== 0 || props.disabled) return
 		clearTimeout(releaseTimer)
 		downAt = performance.now()
 		setPressed(true)
@@ -35,6 +36,7 @@ export const Key = (props: KeyProps) => {
 		type="button"
 		class={["key", props.def.class]}
 		aria-label={props.def.aria}
+		aria-disabled={props.disabled ? "true" : undefined}
 		style={{ "grid-area": CSS.escape(props.def.kind) }}
 		data-kind={props.def.kind}
 		data-pressed={pressed() ? "" : undefined}
@@ -42,7 +44,7 @@ export const Key = (props: KeyProps) => {
 		onPointerUp={release}
 		onPointerCancel={release}
 		onPointerLeave={release}
-		onClick={() => props.onPress(props.def)}
+		onClick={() => !props.disabled && props.onPress(props.def)}
 	>
 		<span class="key-top">
 			<Show when={props.def.icon} fallback={props.def.label}>

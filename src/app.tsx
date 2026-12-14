@@ -1,45 +1,55 @@
 /* @refresh reload */
+import { createMemo, createSignal } from 'solid-js'
 import { render } from '@solidjs/web'
 import { Keypad } from './keypad/keypad'
-import { Display, type DisplayState } from './display/display'
-
-import './app.css'
+import type { KeyDef, KeyKinds } from './keypad/keys'
+import { Display, type DisplayProps } from './display/display'
 import { Editor } from './editor'
-import { createMemo, createSignal } from 'solid-js'
 import { parse } from './language/parser'
 import { evaluate } from './language/evaluator'
-import type { ParseError } from './language/parser-core'
-import type { EvalValue } from './language/eval-core'
-import { formatValue } from './language/format'
-import type { KeyDef } from './keypad/keys'
+import { formatValue, toSource } from './language/format'
+
+import './app.css'
 
 const App = () => {
 	const editor = new Editor()
 	const [text, setText] = createSignal("")
-	const [submitted, setSubmitted] = createSignal(false)
+	const [showError, setShowError] = createSignal(false)
+	const [previous, setPrevious] = createSignal<string>()
 
-	const outcome = createMemo((): ParseError | EvalValue | EvalError | undefined => {
+	// Parse and evaluate on every change; errors are values here, never thrown.
+	const outcome = createMemo(() => {
 		if (!text().trim()) return undefined
 		const ast = parse(text())
-		return ast instanceof Error ? ast : evaluate(ast)
+		if (ast instanceof Error) return ast
+		const value = evaluate(ast)
+		// A lone value ("9:32am", "18:30") has nothing to preview.
+		return value instanceof Error ? value : { value, lone: ast.kind === "Literal" }
 	})
 
-	const state = (): DisplayState => {
+	const note = (): DisplayProps["note"] => {
 		const o = outcome()
-		if (!o) return "empty"
-		if (o instanceof Error) return submitted() ? "error" : "empty"
-		return submitted() ? "final" : "preview"
+		if (!o) return undefined
+		if (o instanceof Error) return showError() ? { text: o.message, kind: "error" } : undefined
+		return o.lone ? undefined : { text: formatValue(o.value), kind: "preview" }
 	}
 
-	const result = (): string => {
-		const o = outcome()
-		if (!o) return ""
-		return o instanceof Error ? o.message : formatValue(o)
-	}
-
+	// Any edit, from keyboard or keypad, starts a fresh calculation.
 	const onInput = (value: string): void => {
 		setText(value)
-		setSubmitted(false)
+		setShowError(false)
+		setPrevious(undefined)
+	}
+
+	// "=": the answer replaces the expression, and the expression moves up a line.
+	const submit = (): void => {
+		const o = outcome()
+		if (!o) return
+		if (o instanceof Error) return void setShowError(true)
+		if (o.lone) return
+		const expression = text()
+		editor.set(toSource(o.value))   // fires onInput, which clears `previous`…
+		setPrevious(expression)         // …so set it afterwards
 	}
 
 	const onPress = (def: KeyDef): void => {
@@ -48,21 +58,23 @@ const App = () => {
 			case "back": return editor.backspace()
 			case "paren": return editor.paren()
 			case "ampm": return editor.ampm()
-			case "equals": return void setSubmitted(true)
+			case "equals": return submit()
 			case "picker": return // TODO: picker
 		}
 	}
 
+	const isDisabled = (kind: KeyKinds): boolean => kind === "ampm" && !editor.canAmPm()
+
 	return <main class="app">
 		<div class="build-tag">{import.meta.env.DEV ? "Live" : `Built from: ${__COMMIT__}`}</div>
 		<Display
-			ref={(el) => editor.input = el}
+			ref={(el) => editor.attach(el)}
 			onInput={onInput}
-			onSubmit={() => setSubmitted(true)}
-			result={result()}
-			state={state()}
+			onSubmit={submit}
+			previous={previous()}
+			note={note()}
 		/>
-		<Keypad onPress={onPress} />
+		<Keypad onPress={onPress} isDisabled={isDisabled} />
 	</main>
 }
 

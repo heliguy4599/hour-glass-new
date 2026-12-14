@@ -94,7 +94,8 @@ export const formatValue = ([kind, value]: EvalValue, opts: FormatOptions = {}):
 				year: "numeric",
 				month: "short",
 				day: "numeric",
-			}).format(ms)
+				era: "short",
+			}).format(ms).replace("AD", "")
 			const t = splitTime(timeOfDay(ms))
 			return isMidnight(t) ? day : `${day}, ${clock(t, opts.hour12 ?? false)}`
 		}
@@ -119,7 +120,7 @@ export const toSource = ([kind, value]: EvalValue): string => {
 			const d = new Date(ms)
 			const date = `${d.getUTCFullYear()}.${d.getUTCMonth() + 1}.${d.getUTCDate()}`
 			const t = splitTime(timeOfDay(ms))
-			return isMidnight(t) ? date :`(${date} + ${clock24(t)})`
+			return isMidnight(t) ? date : `(${date} + ${clock24(t)})`
 		}
 	}
 }

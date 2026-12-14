@@ -1,19 +1,37 @@
+import { createSignal } from "solid-js"
+
 const END_REGEX = /[\d.)a-z]\s*$/i
 const TIME_BEFORE_CARET_REGEX = /\d+:\d+(?::\d+(?:\.\d+)?)?(am|pm)?$/i
 
+const deletePatterns = new Map([
+	[/ [+−×÷] $/, 3],
+	[/(am|pm)/i, 2],
+])
+
 export class Editor {
+	readonly #before = createSignal("")
+	get caretContext(): string { return this.#before[0]() }
+	private set caretContext(v: string) { this.#before[1](v) }
+
+	get #range(): [number, number] {
+		const end = this.input.value.length
+		return [this.input.selectionStart ?? end, this.input.selectionEnd ?? end]
+	}
+
 	#inputElement: HTMLInputElement | undefined
 	get input(): HTMLInputElement {
 		if (!this.#inputElement) throw new Error("Editor used before its input field was attached")
 		return this.#inputElement
 	}
-	set input(v: HTMLInputElement) {
-		this.#inputElement = v
-	}
 
-	get #range(): [number, number] {
-		const end = this.input.value.length
-		return [this.input.selectionStart ?? end, this.input.selectionEnd ?? end]
+	readonly #sync = (): void => { this.caretContext = this.before() }
+
+	attach(el: HTMLInputElement): void {
+		this.#inputElement = el
+		for (const type of ["input", "select", "keyup", "pointerup", "focus"]) {
+			el.addEventListener(type, this.#sync)
+		}
+		document.addEventListener("selectionchange", this.#sync)
 	}
 
 	#changed(): void {
@@ -39,8 +57,14 @@ export class Editor {
 		const [start, end] = this.#range
 		if (start !== end) return this.replaceRange("", start, end)
 		if (start === 0) return
-		const op = / [+−×÷] $/.exec(this.before())
-		this.replaceBefore(op ? 3 : 1, "")
+		let toDelete = 1
+		for (const [pattern, length] of deletePatterns) {
+			if (pattern.exec(this.before())) {
+				toDelete = length
+				break
+			}
+		}
+		this.replaceBefore(toDelete, "")
 	}
 
 	replaceRange(text: string, start: number, end: number) {
@@ -70,5 +94,9 @@ export class Editor {
 		} else {
 			this.replaceBefore(2, suffix === "am" ? "pm" : "")
 		}
+	}
+
+	canAmPm(): boolean {
+		return TIME_BEFORE_CARET_REGEX.test(this.caretContext)
 	}
 }

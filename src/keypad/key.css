@@ -23,6 +23,11 @@
 	outline: none;
 }
 
+.key[aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: default;
+}
+
 .key .key-top {
 	--glyph-size: 5cqw;
 
@@ -53,11 +58,11 @@
 	}
 }
 
-.key:is(:active, [data-pressed]) {
+.key:is(:active, [data-pressed]):not([aria-disabled="true"]) {
 	transition: --key-color 200ms 1s;
 }
 
-.key:is(:active, [data-pressed]) .key-top {
+.key:is(:active, [data-pressed]):not([aria-disabled="true"]) .key-top {
 	transform: translateY(-2px);
 	transition: transform 150ms, --key-color 200ms 1s;
 	filter: brightness(105%);
@@ -90,8 +95,8 @@
 	--key-color: var(--destructiveish);
 }
 
-.key.back:is(:active, [data-pressed]),
-.key.back:is(:active, [data-pressed]) .key-top {
+.key.back:is(:active, [data-pressed]):not([aria-disabled="true"]),
+.key.back:is(:active, [data-pressed]):not([aria-disabled="true"]) .key-top {
 	--key-color: var(--destructive);
 }
 

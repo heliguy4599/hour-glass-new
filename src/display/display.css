@@ -1,4 +1,5 @@
 .display {
+	container-type: inline-size;
 	flex: 1;
 	min-width: var(--display-min, 96px);
 	min-height: var(--display-min, 96px);
@@ -19,9 +20,10 @@
 
 .expr {
 	font: inherit;
-	font-size: 26px;
+	font-size: 36px;
+	font-weight: 600;
 	font-variant-numeric: tabular-nums;
-	line-height: 1.5;
+	line-height: 1.3;
 	color: inherit;
 	background: none;
 	border: 0;
@@ -32,6 +34,25 @@
 	caret-color: var(--accent);
 }
 
+.previous,
+.note {
+	text-align: right;
+	min-height: 1.4em;
+	font-size: 20px;
+	color: var(--inkMuted);
+	font-variant-numeric: tabular-nums;
+
+	@container (min-width: 560px) {
+		text-align: left;
+	}
+}
+
+.note[data-kind="error"] {
+	color: var(--destructive);
+	font-size: 16px;
+}
+
+.result.final,
 .result.preview {
 	color: var(--inkMuted);
 	font-weight: 400;
